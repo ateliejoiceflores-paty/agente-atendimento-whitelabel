@@ -1,0 +1,17 @@
+{
+  "defaultClient": "joice-flores",
+  "clients": [
+    {
+      "slug": "joice-flores",
+      "name": "Ateliê Joice Flores",
+      "displayTitle": "Ateliê Joice Flores - Atendente Paty",
+      "instagram": "@ateliejoiceflores"
+    },
+    {
+      "slug": "modelo-empresa",
+      "name": "Sua Empresa Modelo",
+      "displayTitle": "Sua Empresa Modelo - Atendente Virtual",
+      "instagram": "@suaempresa"
+    }
+  ]
+}

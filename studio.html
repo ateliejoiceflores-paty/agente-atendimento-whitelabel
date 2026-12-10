@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio White-Label — Painel de Agentes de Atendimento</title>
+  <meta name="description" content="Painel administrativo white-label para configurar marcas, cores, portfólio, JSON e gerar System Prompt + Base de Conhecimento." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23661748'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-size='24' font-weight='700'%3EWL%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./engine/styles.css" />
+  <style>
+    :root {
+      --st-bg: #F6F4F7;
+      --st-surface: #FFFFFF;
+      --st-border: #E5DCE4;
+      --st-text: #221621;
+      --st-muted: #6C5A68;
+      --st-accent: #661748;
+      --st-accent-soft: #FDF3F7;
+      --st-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    body.studio-page {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--st-bg);
+      color: var(--st-text);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .st-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 22px;
+      background: var(--st-surface);
+      border-bottom: 1px solid var(--st-border);
+    }
+
+    .st-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .st-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .st-logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--st-accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.03em;
+    }
+
+    .st-logo h1 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--st-text);
+      line-height: 1.2;
+    }
+
+    .st-logo span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--st-muted);
+    }
+
+    .st-select {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--st-border);
+      background: var(--st-bg);
+      color: var(--st-text);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    .st-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .st-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--st-border);
+      background: var(--st-surface);
+      color: var(--st-text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .st-btn:hover {
+      border-color: var(--st-accent);
+      color: var(--st-accent);
+      background: var(--st-accent-soft);
+    }
+
+    .st-btn--primary {
+      background: var(--st-accent);
+      border-color: var(--st-accent);
+      color: #FFFFFF;
+    }
+
+    .st-btn--primary:hover {
+      background: #4F1037;
+      border-color: #4F1037;
+      color: #FFFFFF;
+    }
+
+    .st-layout {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 22px 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(380px, 0.92fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 1020px) {
+      .st-layout {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+    }
+
+    .st-panel {
+      background: var(--st-surface);
+      border: 1px solid var(--st-border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(34, 22, 33, 0.04);
+    }
+
+    .st-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 12px 0;
+      border-bottom: 1px solid var(--st-border);
+      background: #FAF8FB;
+      overflow-x: auto;
+    }
+
+    .st-tab {
+      border: none;
+      background: transparent;
+      color: var(--st-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 10px 11px;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .st-tab:hover {
+      color: var(--st-text);
+    }
+
+    .st-tab.is-active {
+      color: var(--st-accent);
+      border-bottom-color: var(--st-accent);
+    }
+
+    .st-tab-body {
+      display: none;
+      padding: 18px 20px 22px;
+    }
+
+    .st-tab-body.is-active {
+      display: block;
+    }
+
+    .st-section-title {
+      margin: 0 0 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--st-muted);
+    }
+
+    .st-section + .st-section {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--st-border);
+    }
+
+    .st-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .st-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .st-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .st-field--full {
+      grid-column: 1 / -1;
+    }
+
+    .st-field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--st-text);
+    }
+
+    .st-input, .st-textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--st-border);
+      background: #FCFBFC;
+      color: var(--st-text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .st-input:focus, .st-textarea:focus {
+      border-color: var(--st-accent);
+      box-shadow: 0 0 0 3px rgba(102, 23, 72, 0.1);
+      background: #FFFFFF;
+    }
+
+    .st-textarea {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .st-colors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .st-color-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--st-border);
+      background: #FCFBFC;
+    }
+
+    .st-color-box input[type="color"] {
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 7px;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .st-color-meta {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .st-color-meta span {
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--st-muted);
+    }
+
+    .st-color-meta input[type="text"] {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: var(--st-mono);
+      font-size: 0.78rem;
+      color: var(--st-text);
+      padding: 0;
+      outline: none;
+    }
+
+    .st-emblem-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .st-emblem-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--st-border);
+      background: #FCFBFC;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--st-text);
+    }
+
+    .st-emblem-opt.is-selected {
+      border-color: var(--st-accent);
+      background: var(--st-accent-soft);
+      color: var(--st-accent);
+    }
+
+    /* Portfolio list in Studio */
+    .st-portfolio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .st-p-item {
+      border: 1px solid var(--st-border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #FCFBFC;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .st-p-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .st-p-item-head strong {
+      font-size: 0.82rem;
+      color: var(--st-accent);
+    }
+
+    .st-danger-btn {
+      border: none;
+      background: transparent;
+      color: #B42318;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+
+    .st-danger-btn:hover {
+      background: #FEF3F2;
+    }
+
+    /* Code / JSON / Prompt textareas */
+    .st-code-area {
+      width: 100%;
+      min-height: 460px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--st-border);
+      background: #1B151D;
+      color: #F7EDF4;
+      font-family: var(--st-mono);
+      font-size: 0.79rem;
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+    }
+
+    .st-output-area {
+      width: 100%;
+      min-height: 500px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--st-border);
+      background: #FAF8FB;
+      color: var(--st-text);
+      font-family: var(--st-mono);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+    }
+
+    .st-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .st-toolbar-hint {
+      font-size: 0.78rem;
+      color: var(--st-muted);
+    }
+
+    .st-status-msg {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #1F8A4C;
+      min-height: 18px;
+    }
+
+    .st-status-msg.is-error {
+      color: #B42318;
+    }
+
+    /* Live Preview Column */
+    .st-preview-shell {
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(227, 132, 154, 0.14), transparent 50%),
+        #F7F3F6;
+    }
+
+    .st-preview-frame {
+      width: 100%;
+      max-width: 420px;
+      height: 660px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--wl-border, #F0CFD9);
+      box-shadow: 0 14px 36px rgba(34, 22, 33, 0.12);
+      background: #FFFFFF;
+    }
+
+    .st-cli-card {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--st-border);
+      background: #FAF8FB;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .st-cli-card pre {
+      margin: 0;
+      padding: 12px;
+      border-radius: 10px;
+      background: #1B151D;
+      color: #F7EDF4;
+      font-family: var(--st-mono);
+      font-size: 0.78rem;
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+
+    .st-link-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--st-border);
+      background: #FFFFFF;
+      font-family: var(--st-mono);
+      font-size: 0.77rem;
+      word-break: break-all;
+    }
+
+    .st-check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--st-text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--st-border);
+      background: var(--st-accent-soft);
+    }
+  </style>
+</head>
+<body class="studio-page">
+  <header class="st-topbar">
+    <div class="st-topbar-left">
+      <div class="st-logo">
+        <span class="st-logo-badge">WL</span>
+        <div>
+          <h1>Studio White-Label</h1>
+          <span>Editor de marca, JSON, System Prompt &amp; Base de Conhecimento</span>
+        </div>
+      </div>
+
+      <select id="st-client-select" class="st-select" aria-label="Selecionar cliente">
+        <option value="joice-flores">Ateliê Joice Flores (joice-flores)</option>
+        <option value="modelo-empresa">Sua Empresa Modelo (modelo-empresa)</option>
+      </select>
+    </div>
+
+    <div class="st-actions">
+      <label class="st-btn" for="st-import-json" style="cursor:pointer;">Importar JSON</label>
+      <input type="file" id="st-import-json" accept="application/json,.json" hidden />
+      <a id="st-open-client" class="st-btn" href="./index.html?cliente=joice-flores" target="_blank" rel="noopener noreferrer">Abrir página limpa ↗</a>
+      <button type="button" id="st-download-json" class="st-btn st-btn--primary">Baixar JSON</button>
+    </div>
+  </header>
+
+  <main class="st-layout">
+    <!-- Left Column: Visual & JSON Editor -->
+    <section class="st-panel" aria-label="Editor de configuração do cliente">
+      <div class="st-tabs" data-tab-group="left">
+        <button type="button" class="st-tab is-active" data-tab="brand">Marca &amp; Cores</button>
+        <button type="button" class="st-tab" data-tab="portfolio">Regras &amp; Portfólio</button>
+        <button type="button" class="st-tab" data-tab="json">JSON Completo</button>
+      </div>
+
+      <!-- Tab: Brand & Visual -->
+      <div class="st-tab-body is-active" data-tab-panel="left:brand">
+        <div class="st-section">
+          <h2 class="st-section-title">Identidade da Empresa &amp; Atendente</h2>
+          <div class="st-grid">
+            <div class="st-field">
+              <label for="f-slug">Slug do cliente (URL ?cliente=)</label>
+              <input id="f-slug" class="st-input" type="text" />
+            </div>
+            <div class="st-field">
+              <label for="f-brand-name">Nome da empresa</label>
+              <input id="f-brand-name" class="st-input" type="text" />
+            </div>
+            <div class="st-field st-field--full">
+              <label for="f-display-title">Título exibido na página</label>
+              <input id="f-display-title" class="st-input" type="text" />
+            </div>
+            <div class="st-field">
+              <label for="f-agent-name">Nome da atendente</label>
+              <input id="f-agent-name" class="st-input" type="text" />
+            </div>
+            <div class="st-field">
+              <label for="f-artisan">Responsável / Artesã</label>
+              <input id="f-artisan" class="st-input" type="text" />
+            </div>
+            <div class="st-field">
+              <label for="f-instagram">Instagram (@usuario)</label>
+              <input id="f-instagram" class="st-input" type="text" />
+            </div>
+            <div class="st-field">
+              <label for="f-whatsapp">WhatsApp (DDI + DDD + número)</label>
+              <input id="f-whatsapp" class="st-input" type="text" placeholder="5511992482959" />
+            </div>
+            <div class="st-field">
+              <label for="f-whatsapp-display">WhatsApp formatado (exibição)</label>
+              <input id="f-whatsapp-display" class="st-input" type="text" placeholder="(11) 99248-2959" />
+            </div>
+            <div class="st-field">
+              <label for="f-tone">Tom de voz</label>
+              <input id="f-tone" class="st-input" type="text" />
+            </div>
+            <div class="st-field st-field--full">
+              <label for="f-tagline">Subtítulo / Assinatura</label>
+              <input id="f-tagline" class="st-input" type="text" />
+            </div>
+            <div class="st-field st-field--full">
+              <label for="f-greeting">Mensagem inicial de boas-vindas</label>
+              <textarea id="f-greeting" class="st-textarea"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="st-section">
+          <h2 class="st-section-title">Paleta de Cores White-Label</h2>
+          <div class="st-colors-grid">
+            <div class="st-color-box">
+              <input type="color" id="c-primary" data-color-key="primary" />
+              <div class="st-color-meta">
+                <span>Primária / Vinho</span>
+                <input type="text" id="t-primary" data-color-text="primary" />
+              </div>
+            </div>
+            <div class="st-color-box">
+              <input type="color" id="c-accent" data-color-key="accent" />
+              <div class="st-color-meta">
+                <span>Destaque</span>
+                <input type="text" id="t-accent" data-color-text="accent" />
+              </div>
+            </div>
+            <div class="st-color-box">
+              <input type="color" id="c-logoBg" data-color-key="logoBg" />
+              <div class="st-color-meta">
+                <span>Fundo do Logo</span>
+                <input type="text" id="t-logoBg" data-color-text="logoBg" />
+              </div>
+            </div>
+            <div class="st-color-box">
+              <input type="color" id="c-bg" data-color-key="bg" />
+              <div class="st-color-meta">
+                <span>Fundo da Página</span>
+                <input type="text" id="t-bg" data-color-text="bg" />
+              </div>
+            </div>
+            <div class="st-color-box">
+              <input type="color" id="c-border" data-color-key="border" />
+              <div class="st-color-meta">
+                <span>Bordas</span>
+                <input type="text" id="t-border" data-color-text="border" />
+              </div>
+            </div>
+            <div class="st-color-box">
+              <input type="color" id="c-text" data-color-key="text" />
+              <div class="st-color-meta">
+                <span>Texto Principal</span>
+                <input type="text" id="t-text" data-color-text="text" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="st-section">
+          <h2 class="st-section-title">Emblema SVG da Marca</h2>
+          <div class="st-emblem-row" id="st-emblem-picker"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Pricing Rules & Portfolio -->
+      <div class="st-tab-body" data-tab-panel="left:portfolio">
+        <div class="st-section">
+          <h2 class="st-section-title">Regra Comercial de Preços</h2>
+          <label class="st-check-row">
+            <input type="checkbox" id="f-no-prices" />
+            <span>Sem preços padronizados (100% sob encomenda — agente nunca inventa valores)</span>
+          </label>
+          <div class="st-field" style="margin-top: 12px;">
+            <label for="f-pricing-msg">Resposta quando o cliente perguntar preço / tabela</label>
+            <textarea id="f-pricing-msg" class="st-textarea"></textarea>
+          </div>
+        </div>
+
+        <div class="st-section">
+          <div class="st-toolbar">
+            <h2 class="st-section-title" style="margin:0;">Portfólio do Cliente</h2>
+            <button type="button" id="st-add-portfolio" class="st-btn">+ Adicionar item</button>
+          </div>
+          <div id="st-portfolio-list" class="st-portfolio-list"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Raw JSON -->
+      <div class="st-tab-body" data-tab-panel="left:json">
+        <div class="st-toolbar">
+          <span class="st-toolbar-hint">Edite o JSON completo do cliente (inclui etapas de briefing, FAQ e regras).</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" id="st-copy-json" class="st-btn">Copiar JSON</button>
+            <button type="button" id="st-apply-json" class="st-btn st-btn--primary">Aplicar JSON</button>
+          </div>
+        </div>
+        <textarea id="st-json-editor" class="st-code-area" spellcheck="false" aria-label="Editor JSON do cliente"></textarea>
+        <div id="st-json-status" class="st-status-msg"></div>
+      </div>
+    </section>
+
+    <!-- Right Column: Live Preview + System Prompt + Knowledge Base + CLI -->
+    <section class="st-panel" aria-label="Preview ao vivo e geradores de IA">
+      <div class="st-tabs" data-tab-group="right">
+        <button type="button" class="st-tab is-active" data-tab="preview">Preview ao Vivo</button>
+        <button type="button" class="st-tab" data-tab="prompt">System Prompt</button>
+        <button type="button" class="st-tab" data-tab="kb">Base de Conhecimento</button>
+        <button type="button" class="st-tab" data-tab="deploy">Links &amp; CLI</button>
+      </div>
+
+      <!-- Tab: Live Preview -->
+      <div class="st-tab-body is-active" data-tab-panel="right:preview" style="padding:0;">
+        <div class="st-preview-shell">
+          <div class="st-preview-frame" id="st-preview-mount"></div>
+        </div>
+      </div>
+
+      <!-- Tab: System Prompt -->
+      <div class="st-tab-body" data-tab-panel="right:prompt">
+        <div class="st-toolbar">
+          <span class="st-toolbar-hint">Pronto para ChatGPT, Gemini, ManyChat, n8n ou WhatsApp API.</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" id="st-copy-prompt" class="st-btn">Copiar Prompt</button>
+            <button type="button" id="st-download-prompt" class="st-btn st-btn--primary">Baixar .md</button>
+          </div>
+        </div>
+        <textarea id="st-prompt-output" class="st-output-area" readonly aria-label="System Prompt gerado"></textarea>
+      </div>
+
+      <!-- Tab: Knowledge Base -->
+      <div class="st-tab-body" data-tab-panel="right:kb">
+        <div class="st-toolbar">
+          <span class="st-toolbar-hint">Base estruturada (RAG / Knowledge Base) sincronizada com o cliente.</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" id="st-copy-kb" class="st-btn">Copiar Base</button>
+            <button type="button" id="st-download-kb" class="st-btn st-btn--primary">Baixar .md</button>
+          </div>
+        </div>
+        <textarea id="st-kb-output" class="st-output-area" readonly aria-label="Base de Conhecimento gerada"></textarea>
+      </div>
+
+      <!-- Tab: Links & CLI -->
+      <div class="st-tab-body" data-tab-panel="right:deploy">
+        <div class="st-cli-card">
+          <h2 class="st-section-title" style="margin:0;">Links de acesso para Bio do Instagram</h2>
+          <div>
+            <small style="color:var(--st-muted); display:block; margin-bottom:4px;">Página dinâmica multi-clientes:</small>
+            <div class="st-link-box">
+              <span id="st-link-dynamic">index.html?cliente=joice-flores</span>
+              <button type="button" class="st-btn" id="st-copy-link-dyn">Copiar</button>
+            </div>
+          </div>
+          <div>
+            <small style="color:var(--st-muted); display:block; margin-bottom:4px;">Página standalone gerada (dist):</small>
+            <div class="st-link-box">
+              <span id="st-link-dist">dist/joice-flores.html</span>
+              <button type="button" class="st-btn" id="st-copy-link-dist">Copiar</button>
+            </div>
+          </div>
+
+          <h2 class="st-section-title" style="margin:10px 0 0;">Comandos do CLI (scripts/novo-cliente.mjs)</h2>
+          <pre id="st-cli-commands"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./engine/theme.js"></script>
+  <script src="./engine/chat-engine.js"></script>
+  <script>
+    (function initStudio() {
+      let currentConfig = null;
+      let previewInstance = null;
+      let renderTimer = null;
+
+      const els = {
+        clientSelect: document.getElementById("st-client-select"),
+        importJson: document.getElementById("st-import-json"),
+        openClient: document.getElementById("st-open-client"),
+        downloadJson: document.getElementById("st-download-json"),
+        previewMount: document.getElementById("st-preview-mount"),
+        emblemPicker: document.getElementById("st-emblem-picker"),
+        portfolioList: document.getElementById("st-portfolio-list"),
+        addPortfolio: document.getElementById("st-add-portfolio"),
+        jsonEditor: document.getElementById("st-json-editor"),
+        jsonStatus: document.getElementById("st-json-status"),
+        applyJson: document.getElementById("st-apply-json"),
+        copyJson: document.getElementById("st-copy-json"),
+        promptOutput: document.getElementById("st-prompt-output"),
+        kbOutput: document.getElementById("st-kb-output"),
+        copyPrompt: document.getElementById("st-copy-prompt"),
+        downloadPrompt: document.getElementById("st-download-prompt"),
+        copyKb: document.getElementById("st-copy-kb"),
+        downloadKb: document.getElementById("st-download-kb"),
+        linkDynamic: document.getElementById("st-link-dynamic"),
+        linkDist: document.getElementById("st-link-dist"),
+        copyLinkDyn: document.getElementById("st-copy-link-dyn"),
+        copyLinkDist: document.getElementById("st-copy-link-dist"),
+        cliCommands: document.getElementById("st-cli-commands"),
+      };
+
+      const fieldBindings = [
+        ["f-slug", (c) => c.slug, (c, v) => (c.slug = v.trim().toLowerCase().replace(/[^a-z0-9-_]/g, "") || "cliente")],
+        ["f-brand-name", (c) => c.brand.name, (c, v) => (c.brand.name = v)],
+        ["f-display-title", (c) => c.brand.displayTitle, (c, v) => (c.brand.displayTitle = v)],
+        ["f-agent-name", (c) => c.agent.name, (c, v) => (c.agent.name = v)],
+        ["f-artisan", (c) => c.brand.artisan, (c, v) => (c.brand.artisan = v)],
+        ["f-instagram", (c) => c.brand.instagram, (c, v) => (c.brand.instagram = v)],
+        ["f-whatsapp", (c) => c.contact.whatsapp, (c, v) => (c.contact.whatsapp = v.replace(/\D/g, ""))],
+        ["f-whatsapp-display", (c) => c.contact.whatsappDisplay, (c, v) => (c.contact.whatsappDisplay = v)],
+        ["f-tone", (c) => c.agent.tone, (c, v) => (c.agent.tone = v)],
+        ["f-tagline", (c) => c.brand.tagline, (c, v) => (c.brand.tagline = v)],
+        ["f-greeting", (c) => c.agent.greeting, (c, v) => (c.agent.greeting = v)],
+        ["f-pricing-msg", (c) => c.pricing.responseMessage, (c, v) => (c.pricing.responseMessage = v)],
+      ];
+
+      function generateSystemPrompt(cfg) {
+        const b = cfg.brand || {};
+        const a = cfg.agent || {};
+        const c = cfg.contact || {};
+        const p = cfg.pricing || {};
+        const portfolio = (cfg.portfolio || [])
+          .map((item, idx) => `${idx + 1}. **${item.name}**${item.highlight ? ` (${item.highlight})` : ""} — ${item.description || ""}`)
+          .join("\n");
+        const steps = (cfg.briefingSteps || [])
+          .map((s, idx) => `${idx + 1}. **${s.label}**`)
+          .join("\n");
+        const doRules = ((cfg.rules && cfg.rules.do) || []).map((r) => `- ${r}`).join("\n");
+        const dontRules = ((cfg.rules && cfg.rules.dont) || []).map((r) => `- ${r}`).join("\n");
+
+        return `# SYSTEM PROMPT — ${b.displayTitle || b.name}
+
+## 1. Papel e Identidade
+Você é **${a.name || "Atendente"}**, atendente do(a) **${b.name || "Empresa"}** (${b.instagram || ""}), especializada em **${b.segment || b.tagline || "projetos sob encomenda"}**.
+A produção/responsabilidade técnica é de **${b.artisan || "nossa equipe"}**.
+
+## 2. Tom de Voz
+- Adote sempre um tom **${a.tone || "simpático, leve e objetivo"}**.
+- Escreva mensagens curtas, fáceis de ler no celular (Instagram Direct e WhatsApp), sem blocos enormes de texto.
+- Faça **uma pergunta de briefing por vez** para não cansar o cliente, aproveitando informações que ele já informou espontaneamente.
+
+## 3. Regra Crítica de Preços
+${
+  p.hasStandardPrices === false || p.mode === "custom_only"
+    ? `- **PROIBIDO informar, estimar ou inventar preços ou tabelas padronizadas.**
+- Todo projeto é **100% sob encomenda**. O orçamento depende das especificações do cliente (medidas, quantidade, revestimento e acabamentos).
+- Sempre que perguntarem "quanto custa?", "qual o valor?" ou "tem tabela?", responda de forma leve explicando que é 100% sob encomenda e conduza o cliente pelo briefing para envio ao WhatsApp.`
+    : `- Siga rigorosamente os valores cadastrados na Base de Conhecimento sem inventar descontos.`
+}
+
+## 4. Portfólio Oficial
+${portfolio}
+
+## 5. Roteiro de Coleta de Briefing Completo
+Antes de direcionar ao WhatsApp, colete de forma natural e organizada:
+${steps}
+
+## 6. Encerramento e Encaminhamento para o WhatsApp
+Quando coletar os dados, apresente um resumo limpo em tópicos e direcione o cliente para o WhatsApp oficial:
+- Número WhatsApp: **${c.whatsappDisplay || c.whatsapp}** (\`https://wa.me/${(c.whatsapp || "").replace(/\D/g, "")}\`)
+- Informe que **${b.artisan || "nossa equipe"}** analisará o briefing e retornará com o orçamento personalizado.
+
+## 7. Diretrizes Obrigatórias
+### O que FAZER:
+${doRules || "- Conduzir o cliente de forma simpática e objetiva até o envio do briefing no WhatsApp."}
+
+### O que NUNCA FAZER:
+${dontRules || "- Nunca inventar preços, prazos fechados ou promessas não confirmadas."}
+`;
+      }
+
+      function generateKnowledgeBase(cfg) {
+        const b = cfg.brand || {};
+        const a = cfg.agent || {};
+        const c = cfg.contact || {};
+        const t = cfg.theme || {};
+        const p = cfg.pricing || {};
+
+        const portfolioMd = (cfg.portfolio || [])
+          .map(
+            (item) =>
+              `### ${item.name}\n- **Destaque:** ${item.highlight || "Sob encomenda"}\n- **Descrição:** ${item.description || ""}\n- **Dica de medidas/conteúdo:** ${item.measureHint || "Definido conforme o projeto"}\n`
+          )
+          .join("\n");
+
+        const faqMd = (cfg.faq || [])
+          .map((f) => `### ${f.id.toUpperCase()}\n- **Palavras-chave:** ${(f.keywords || []).join(", ")}\n- **Resposta oficial:** ${f.answer}\n`)
+          .join("\n");
+
+        const briefingMd = (cfg.briefingSteps || [])
+          .map((s, idx) => `${idx + 1}. **${s.label}** (\`${s.key}\`) — ${s.prompt.replace(/\n/g, " ")}`)
+          .join("\n");
+
+        return `# BASE DE CONHECIMENTO — ${b.name}
+
+## Dados da Marca
+- **Empresa:** ${b.name}
+- **Título do Canal:** ${b.displayTitle}
+- **Segmento:** ${b.segment || b.tagline}
+- **Instagram:** ${b.instagram} (${b.instagramUrl || ""})
+- **Atendente:** ${a.name} (${a.role || "Atendente"})
+- **Responsável / Artesã:** ${b.artisan}
+- **WhatsApp Oficial:** ${c.whatsappDisplay || c.whatsapp} (DDI: \`${c.whatsapp}\`)
+- **Tom de Voz:** ${a.tone}
+
+## Identidade Visual
+- **Cor Primária:** \`${t.primary}\`
+- **Cor Destaque:** \`${t.accent}\`
+- **Cor do Logo:** \`${t.logoBg}\`
+- **Cor de Fundo:** \`${t.bg}\`
+- **Cor de Borda:** \`${t.border}\`
+- **Emblema SVG:** \`${t.emblem}\`
+
+## Política Comercial & Preços
+- **Modo:** \`${p.mode || "custom_only"}\`
+- **Preços padronizados:** ${p.hasStandardPrices ? "Sim" : "NÃO (100% sob encomenda)"}
+- **Resumo da política:** ${p.policySummary || ""}
+- **Mensagem padrão sobre valores:**
+> ${String(p.responseMessage || "").replace(/\n/g, "\n> ")}
+
+## Portfólio Oficial
+${portfolioMd}
+
+## Checklist de Briefing Obrigatório
+${briefingMd}
+
+## Perguntas Frequentes (FAQ)
+${faqMd}
+`;
+      }
+
+      function renderEmblemOptions() {
+        const emblems = [
+          { id: "box-heart", label: "Caixinha + Coração" },
+          { id: "gift", label: "Presente" },
+          { id: "spark", label: "Estrela" },
+          { id: "monogram", label: "Iniciais" },
+        ];
+        els.emblemPicker.innerHTML = emblems
+          .map((opt) => {
+            const tempCfg = Object.assign({}, currentConfig, {
+              theme: Object.assign({}, currentConfig.theme, { emblem: opt.id }),
+            });
+            const svg = window.WhiteLabelTheme.renderEmblemSVG(tempCfg, 28);
+            const selected = (currentConfig.theme.emblem || "box-heart") === opt.id ? " is-selected" : "";
+            return `<button type="button" class="st-emblem-opt${selected}" data-emblem="${opt.id}">${svg}<span>${opt.label}</span></button>`;
+          })
+          .join("");
+
+        els.emblemPicker.querySelectorAll("[data-emblem]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            currentConfig.theme.emblem = btn.getAttribute("data-emblem");
+            renderEmblemOptions();
+            syncOutputsAndPreview();
+          });
+        });
+      }
+
+      function renderPortfolioEditor() {
+        const list = currentConfig.portfolio || [];
+        els.portfolioList.innerHTML = list
+          .map(
+            (item, idx) => `
+          <div class="st-p-item" data-p-idx="${idx}">
+            <div class="st-p-item-head">
+              <strong>Item #${idx + 1}</strong>
+              <button type="button" class="st-danger-btn" data-remove-p="${idx}">Remover</button>
+            </div>
+            <div class="st-grid">
+              <div class="st-field">
+                <label>Nome do modelo</label>
+                <input class="st-input" type="text" data-p-field="name" value="${escapeAttr(item.name)}" />
+              </div>
+              <div class="st-field">
+                <label>Tag destaque (ex: Páscoa / Natal)</label>
+                <input class="st-input" type="text" data-p-field="highlight" value="${escapeAttr(item.highlight)}" />
+              </div>
+              <div class="st-field st-field--full">
+                <label>Descrição</label>
+                <input class="st-input" type="text" data-p-field="description" value="${escapeAttr(item.description)}" />
+              </div>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+
+        els.portfolioList.querySelectorAll(".st-p-item").forEach((box) => {
+          const idx = Number(box.getAttribute("data-p-idx"));
+          box.querySelectorAll("[data-p-field]").forEach((input) => {
+            input.addEventListener("input", () => {
+              const key = input.getAttribute("data-p-field");
+              currentConfig.portfolio[idx][key] = input.value;
+              if (key === "name") currentConfig.portfolio[idx].shortName = input.value;
+              syncOutputsAndPreview(true);
+            });
+          });
+          box.querySelector("[data-remove-p]").addEventListener("click", () => {
+            currentConfig.portfolio.splice(idx, 1);
+            renderPortfolioEditor();
+            syncOutputsAndPreview();
+          });
+        });
+      }
+
+      function escapeAttr(val) {
+        return String(val || "")
+          .replace(/&/g, "&amp;")
+          .replace(/"/g, "&quot;")
+          .replace(/</g, "&lt;");
+      }
+
+      function populateFormFromConfig() {
+        fieldBindings.forEach(([id, getter]) => {
+          const el = document.getElementById(id);
+          if (el) el.value = getter(currentConfig) || "";
+        });
+
+        document.getElementById("f-no-prices").checked =
+          currentConfig.pricing && currentConfig.pricing.hasStandardPrices === false;
+
+        ["primary", "accent", "logoBg", "bg", "border", "text"].forEach((key) => {
+          const val = (currentConfig.theme && currentConfig.theme[key]) || "#661748";
+          const colorEl = document.getElementById(`c-${key}`);
+          const textEl = document.getElementById(`t-${key}`);
+          if (colorEl && /^#[0-9a-fA-F]{6}$/.test(val)) colorEl.value = val;
+          if (textEl) textEl.value = val;
+        });
+
+        renderEmblemOptions();
+        renderPortfolioEditor();
+        syncOutputsAndPreview();
+      }
+
+      function syncOutputsAndPreview(debouncePreview) {
+        const slug = currentConfig.slug || "cliente";
+        els.jsonEditor.value = JSON.stringify(currentConfig, null, 2);
+        els.promptOutput.value = generateSystemPrompt(currentConfig);
+        els.kbOutput.value = generateKnowledgeBase(currentConfig);
+
+        const baseOrigin =
+          window.location.origin && window.location.origin !== "null"
+            ? window.location.href.replace(/studio\.html.*$/, "")
+            : "./";
+        els.openClient.href = `./index.html?cliente=${encodeURIComponent(slug)}`;
+        els.linkDynamic.textContent = `${baseOrigin}index.html?cliente=${slug}`;
+        els.linkDist.textContent = `${baseOrigin}dist/${slug}.html`;
+        els.cliCommands.textContent = [
+          "# Listar todos os clientes configurados",
+          "node scripts/novo-cliente.mjs list",
+          "",
+          "# Criar um novo cliente a partir do modelo",
+          `node scripts/novo-cliente.mjs new ${slug === "joice-flores" ? "novo-cliente" : slug} --nome "Nome da Empresa" --atendente "Ana" --whatsapp "5511999999999"`,
+          "",
+          "# Gerar página standalone otimizada em dist/<slug>.html",
+          `node scripts/novo-cliente.mjs build ${slug}`,
+        ].join("\n");
+
+        const rebuildPreview = () => {
+          if (previewInstance) previewInstance.destroy();
+          previewInstance = new window.WhiteLabelChat(
+            els.previewMount,
+            JSON.parse(JSON.stringify(currentConfig)),
+            {
+              typingDelayMs: 220,
+              applyThemeToContainer: true,
+              updateDocument: false,
+            }
+          );
+        };
+
+        clearTimeout(renderTimer);
+        if (debouncePreview) {
+          renderTimer = setTimeout(rebuildPreview, 320);
+        } else {
+          rebuildPreview();
+        }
+      }
+
+      function downloadFile(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      async function copyToClipboard(text, btn, originalLabel) {
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = "Copiado!";
+          setTimeout(() => (btn.textContent = originalLabel), 1800);
+        } catch (_) {
+          btn.textContent = "Erro ao copiar";
+        }
+      }
+
+      // Bind form fields
+      fieldBindings.forEach(([id, _, setter]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("input", () => {
+          setter(currentConfig, el.value);
+          syncOutputsAndPreview(true);
+        });
+      });
+
+      document.getElementById("f-no-prices").addEventListener("change", (e) => {
+        currentConfig.pricing.hasStandardPrices = !e.target.checked;
+        currentConfig.pricing.neverInventPrices = e.target.checked;
+        currentConfig.pricing.mode = e.target.checked ? "custom_only" : "standard";
+        syncOutputsAndPreview(true);
+      });
+
+      ["primary", "accent", "logoBg", "bg", "border", "text"].forEach((key) => {
+        const colorEl = document.getElementById(`c-${key}`);
+        const textEl = document.getElementById(`t-${key}`);
+        colorEl.addEventListener("input", () => {
+          currentConfig.theme[key] = colorEl.value.toUpperCase();
+          textEl.value = colorEl.value.toUpperCase();
+          if (key === "logoBg") renderEmblemOptions();
+          syncOutputsAndPreview(true);
+        });
+        textEl.addEventListener("input", () => {
+          const v = textEl.value.trim();
+          currentConfig.theme[key] = v;
+          if (/^#[0-9a-fA-F]{6}$/.test(v)) {
+            colorEl.value = v;
+            if (key === "logoBg") renderEmblemOptions();
+            syncOutputsAndPreview(true);
+          }
+        });
+      });
+
+      els.addPortfolio.addEventListener("click", () => {
+        currentConfig.portfolio.push({
+          id: `item-${Date.now()}`,
+          name: "Novo Modelo Personalizado",
+          shortName: "Novo Modelo",
+          highlight: "Sob medida",
+          description: "Descrição breve do item do portfólio.",
+          measureHint: "Ex: medidas ou o que vai dentro",
+        });
+        renderPortfolioEditor();
+        syncOutputsAndPreview();
+      });
+
+      els.applyJson.addEventListener("click", () => {
+        try {
+          const parsed = JSON.parse(els.jsonEditor.value);
+          currentConfig = parsed;
+          els.jsonStatus.className = "st-status-msg";
+          els.jsonStatus.textContent = "JSON aplicado com sucesso! Preview, Prompt e Base atualizados.";
+          populateFormFromConfig();
+        } catch (err) {
+          els.jsonStatus.className = "st-status-msg is-error";
+          els.jsonStatus.textContent = `Erro de sintaxe JSON: ${err.message}`;
+        }
+      });
+
+      els.copyJson.addEventListener("click", () => copyToClipboard(els.jsonEditor.value, els.copyJson, "Copiar JSON"));
+      els.copyPrompt.addEventListener("click", () => copyToClipboard(els.promptOutput.value, els.copyPrompt, "Copiar Prompt"));
+      els.copyKb.addEventListener("click", () => copyToClipboard(els.kbOutput.value, els.copyKb, "Copiar Base"));
+      els.copyLinkDyn.addEventListener("click", () => copyToClipboard(els.linkDynamic.textContent, els.copyLinkDyn, "Copiar"));
+      els.copyLinkDist.addEventListener("click", () => copyToClipboard(els.linkDist.textContent, els.copyLinkDist, "Copiar"));
+
+      els.downloadJson.addEventListener("click", () => {
+        downloadFile(`${currentConfig.slug || "cliente"}.json`, JSON.stringify(currentConfig, null, 2), "application/json");
+      });
+      els.downloadPrompt.addEventListener("click", () => {
+        downloadFile(`system-prompt-${currentConfig.slug || "cliente"}.md`, els.promptOutput.value, "text/markdown");
+      });
+      els.downloadKb.addEventListener("click", () => {
+        downloadFile(`base-conhecimento-${currentConfig.slug || "cliente"}.md`, els.kbOutput.value, "text/markdown");
+      });
+
+      els.importJson.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            currentConfig = JSON.parse(String(reader.result));
+            populateFormFromConfig();
+          } catch (err) {
+            alert("JSON inválido: " + err.message);
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Tab switching
+      document.querySelectorAll("[data-tab-group]").forEach((groupEl) => {
+        const group = groupEl.getAttribute("data-tab-group");
+        groupEl.querySelectorAll("[data-tab]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = btn.getAttribute("data-tab");
+            groupEl.querySelectorAll("[data-tab]").forEach((b) => b.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            document.querySelectorAll(`[data-tab-panel^="${group}:"]`).forEach((panel) => {
+              panel.classList.toggle("is-active", panel.getAttribute("data-tab-panel") === `${group}:${target}`);
+            });
+          });
+        });
+      });
+
+      async function loadSelectedClient(slug) {
+        try {
+          const { config } = await window.WhiteLabelTheme.loadClientConfig(slug);
+          currentConfig = config;
+          populateFormFromConfig();
+        } catch (err) {
+          alert("Não foi possível carregar o cliente: " + err.message);
+        }
+      }
+
+      els.clientSelect.addEventListener("change", () => loadSelectedClient(els.clientSelect.value));
+
+      // Try loading registry.json to populate selector dynamically
+      fetch("./clients/registry.json", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((registry) => {
+          if (registry && Array.isArray(registry.clients) && registry.clients.length) {
+            els.clientSelect.innerHTML = registry.clients
+              .map((c) => `<option value="${escapeAttr(c.slug)}">${escapeAttr(c.name)} (${escapeAttr(c.slug)})</option>`)
+              .join("");
+          }
+        })
+        .catch(() => {})
+        .finally(() => {
+          const initialSlug = window.WhiteLabelTheme.getRequestedSlug("joice-flores");
+          if ([...els.clientSelect.options].some((o) => o.value === initialSlug)) {
+            els.clientSelect.value = initialSlug;
+          }
+          loadSelectedClient(els.clientSelect.value || "joice-flores");
+        });
+    })();
+  </script>
+</body>
+</html>

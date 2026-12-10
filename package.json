@@ -1,0 +1,13 @@
+{
+  "name": "agente-atendimento-whitelabel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Plataforma white-label multi-empresas de agentes de atendimento para Instagram e WhatsApp, pronta para GitHub Pages.",
+  "scripts": {
+    "list": "node scripts/novo-cliente.mjs list",
+    "new": "node scripts/novo-cliente.mjs new",
+    "build": "node scripts/novo-cliente.mjs build --all",
+    "build:joice": "node scripts/novo-cliente.mjs build joice-flores"
+  }
+}

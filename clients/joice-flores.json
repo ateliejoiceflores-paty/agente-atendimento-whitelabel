@@ -1,0 +1,214 @@
+{
+  "slug": "joice-flores",
+  "brand": {
+    "name": "Ateliê Joice Flores",
+    "displayTitle": "Ateliê Joice Flores - Atendente Paty",
+    "tagline": "Cartonagem artesanal 100% sob encomenda",
+    "instagram": "@ateliejoiceflores",
+    "instagramUrl": "https://www.instagram.com/ateliejoiceflores/",
+    "artisan": "Joice",
+    "artisanRole": "Artesã",
+    "segment": "Cartonagem artesanal sob encomenda"
+  },
+  "agent": {
+    "name": "Paty",
+    "role": "Atendente",
+    "tone": "Simpático, leve e objetivo",
+    "onlineLabel": "Online para montar seu briefing",
+    "greeting": "Oi! Eu sou a Paty, atendente do Ateliê Joice Flores ✨\n\nPor aqui, toda cartonagem é feita 100% sob encomenda pela Joice, pensada nos detalhes do seu projeto.\n\nComo posso te ajudar hoje?"
+  },
+  "contact": {
+    "whatsapp": "5511992482959",
+    "whatsappDisplay": "(11) 99248-2959",
+    "whatsappCta": "Enviar briefing no WhatsApp",
+    "directWhatsappMessage": "Oi Joice! Vim pelo atendimento da Paty no link da bio do Instagram (@ateliejoiceflores) e gostaria de conversar sobre um projeto de cartonagem sob encomenda."
+  },
+  "theme": {
+    "primary": "#661748",
+    "accent": "#C45975",
+    "logoBg": "#E3849A",
+    "bg": "#FFF7FA",
+    "surface": "#FFFFFF",
+    "border": "#F0CFD9",
+    "text": "#2E1524",
+    "muted": "#7A5268",
+    "emblem": "box-heart"
+  },
+  "pricing": {
+    "mode": "custom_only",
+    "hasStandardPrices": false,
+    "neverInventPrices": true,
+    "policySummary": "Sem preços padronizados: toda cartonagem é 100% sob encomenda e orçada de acordo com medidas, quantidade, revestimento e personalização.",
+    "responseMessage": "Como nossa cartonagem é 100% sob encomenda, não trabalhamos com preços padronizados — cada projeto é orçado conforme medidas, quantidade, revestimento e acabamentos. 💕\n\nSe você responder rapidinho o briefing aqui comigo, eu já organizo tudo e envio direto para a Joice no WhatsApp preparar o seu orçamento personalizado!"
+  },
+  "portfolio": [
+    {
+      "id": "corporativas",
+      "name": "Caixas Corporativas Executivas",
+      "shortName": "Corporativas Executivas",
+      "highlight": "Alça de couro / logo",
+      "description": "Caixas rígidas de alto padrão para kits executivos, brindes corporativos e ações de marca, com opções como alça de couro e aplicação de logo.",
+      "measureHint": "Ex: itens do kit corporativo ou medidas desejadas"
+    },
+    {
+      "id": "berco-espuma",
+      "name": "Caixas com Berço de Espuma sob medida",
+      "shortName": "Berço de Espuma",
+      "highlight": "Garrafas / kits",
+      "description": "Projetos estruturados com berço de espuma recortado sob medida para garrafas, taças, perfumes e kits especiais com encaixe seguro.",
+      "measureHint": "Ex: 1 garrafa de vinho + 2 taças, ou medidas das peças"
+    },
+    {
+      "id": "confeitaria-sazonais",
+      "name": "Caixas para Confeitaria & Datas Sazonais",
+      "shortName": "Confeitaria & Sazonais",
+      "highlight": "Páscoa / Natal",
+      "description": "Embalagens artesanais estruturadas para doces finos, panetones, Páscoa, Natal e campanhas sazonais que valorizam o seu produto.",
+      "measureHint": "Ex: panetone 500g, 6 doces finos, ovo de colher 350g"
+    },
+    {
+      "id": "convite-padrinhos",
+      "name": "Caixa Convite Padrinhos / Casamento",
+      "shortName": "Convite Padrinhos",
+      "highlight": "Casamento",
+      "description": "Caixas delicadas e afetivas para convite de padrinhos, madrinhas e pais dos noivos, personalizadas na paleta e estilo do casamento.",
+      "measureHint": "Ex: gravata + corsage, mini bebida + doces ou medidas"
+    },
+    {
+      "id": "recordacao-maternidade",
+      "name": "Caixa Recordação Maternidade / Presentes",
+      "shortName": "Maternidade / Presentes",
+      "highlight": "Lembranças afetivas",
+      "description": "Caixas para guardar recordações de maternidade, batizado, aniversário ou embalar presentes marcantes com acabamento impecável.",
+      "measureHint": "Ex: recordações do bebê, enxoval ou presente especial"
+    },
+    {
+      "id": "sob-medida",
+      "name": "Projeto 100% sob medida",
+      "shortName": "Projeto sob medida",
+      "highlight": "Criação exclusiva",
+      "description": "Desenvolvemos formato, medidas, divisórias, revestimento e acabamentos totalmente do zero para tirar a sua ideia do papel.",
+      "measureHint": "Conte qual é a sua ideia e o que vai dentro da caixa"
+    }
+  ],
+  "briefingSteps": [
+    {
+      "key": "peca",
+      "label": "Peça / Modelo",
+      "prompt": "Qual modelo de caixa você procura? Pode tocar em uma das opções abaixo ou me contar com suas palavras:",
+      "placeholder": "Ex: Caixa corporativa com alça de couro, convite padrinhos...",
+      "usePortfolioOptions": true,
+      "quickReplies": []
+    },
+    {
+      "key": "medidas",
+      "label": "Medidas ou o que vai dentro",
+      "prompt": "Ótima escolha! Você já tem as **medidas aproximadas** (largura × comprimento × altura) ou prefere me contar **o que vai dentro** da caixa?",
+      "placeholder": "Ex: 25×20×10 cm ou 1 garrafa de vinho + 2 taças",
+      "quickReplies": [
+        "Vou contar o que vai dentro",
+        "Quero indicação de medidas da Joice"
+      ]
+    },
+    {
+      "key": "quantidade",
+      "label": "Quantidade",
+      "prompt": "Qual a **quantidade** aproximada de caixas que você precisa?",
+      "placeholder": "Ex: 1 unidade, 12 caixas, 40 unidades...",
+      "quickReplies": [
+        "1 unidade",
+        "5 a 10 unidades",
+        "10 a 30 unidades",
+        "30 a 50 unidades",
+        "Acima de 50 unidades"
+      ]
+    },
+    {
+      "key": "revestimento",
+      "label": "Revestimento",
+      "prompt": "Você já tem preferência de **revestimento**? (Ex.: papel Color Plus, papel perolado, tecido, linho, couro sintético...)",
+      "placeholder": "Ex: Linho off-white, papel fosco vinho ou indicação da Joice",
+      "quickReplies": [
+        "Papel Color Plus",
+        "Tecido / Linho",
+        "Couro sintético",
+        "Papel perolado",
+        "Quero indicação da Joice"
+      ]
+    },
+    {
+      "key": "acabamentos",
+      "label": "Acabamentos / Personalização",
+      "prompt": "Quais **acabamentos ou personalizações** você gostaria de incluir? (Pode citar mais de um!)",
+      "placeholder": "Ex: Logo em dourado, alça de couro, berço de espuma, laço...",
+      "quickReplies": [
+        "Aplicação de logo",
+        "Alça de couro",
+        "Berço de espuma sob medida",
+        "Laço de cetim / gorgurão",
+        "Nome ou frase na tampa",
+        "A definir com a Joice"
+      ]
+    },
+    {
+      "key": "coresTema",
+      "label": "Cores / Tema",
+      "prompt": "Qual **paleta de cores, tema ou estilo** você imagina para esse projeto?",
+      "placeholder": "Ex: Vinho e dourado, paleta do casamento, cores da empresa...",
+      "quickReplies": [
+        "Cores da minha marca",
+        "Off-white / Neutros elegantes",
+        "Vinho / Marsala com dourado",
+        "Tons pastel / delicados",
+        "Quero sugestão da Joice"
+      ]
+    },
+    {
+      "key": "dadosEntrega",
+      "label": "Nome, Data e Cidade/CEP",
+      "prompt": "Para fechar seu briefing certinho, me passa:\n• Seu **nome**\n• A **data prevista** em que precisa das caixas\n• Sua **cidade/CEP** (para avaliarmos prazo e envio)",
+      "placeholder": "Ex: Mariana • 15/06 • São Paulo/SP - 01310-100",
+      "quickReplies": []
+    }
+  ],
+  "faq": [
+    {
+      "id": "preco",
+      "keywords": ["preco", "preço", "valor", "valores", "quanto custa", "tabela", "orcamento", "orçamento", "custa", "caro", "barato"],
+      "answer": "Como nossa cartonagem é 100% sob encomenda, não trabalhamos com preços padronizados — o orçamento depende das medidas, quantidade, revestimento e personalização de cada projeto. 💕\n\nSe quiser, montamos seu briefing rapidinho por aqui agora mesmo e eu já deixo pronto para enviar para a Joice no WhatsApp!"
+    },
+    {
+      "id": "prazo",
+      "keywords": ["prazo", "tempo", "demora", "urgencia", "urgência", "entrega", "quando fica pronto", "producao", "produção"],
+      "answer": "O prazo de produção varia conforme o modelo da caixa, a quantidade e a agenda atual do ateliê. Por isso, no briefing eu sempre anoto a data em que você precisa das peças — assim a Joice já confirma a disponibilidade direitinho pelo WhatsApp! ✨"
+    },
+    {
+      "id": "envio",
+      "keywords": ["frete", "envio", "correios", "entrega", "retirada", "cep", "enviam", "manda"],
+      "answer": "A Joice verifica as melhores opções de envio ou retirada de acordo com o volume das caixas e o seu CEP. Quando você preenche o briefing aqui, a cidade/CEP já vai incluída para agilizar essa consulta!"
+    },
+    {
+      "id": "minimo",
+      "keywords": ["minimo", "mínimo", "quantidade", "uma unidade", "atacado", "lote", "so uma", "só uma"],
+      "answer": "Fazemos desde projetos unitários e afetivos (como caixas recordação e presentes especiais) até lotes corporativos, eventos e campanhas sazonais. É só me contar a quantidade que você precisa no briefing!"
+    },
+    {
+      "id": "como_funciona",
+      "keywords": ["como funciona", "encomendar", "pedir", "fazer pedido", "comprar", "passo a passo"],
+      "answer": "É bem simples:\n1. Você me conta a ideia e responde rapidinho o briefing aqui (leva menos de 2 minutos).\n2. Eu organizo todas as informações num resumo limpo.\n3. Você clica em enviar para o WhatsApp e a Joice retorna com o orçamento personalizado! 💌"
+    }
+  ],
+  "rules": {
+    "do": [
+      "Falar com tom simpático, leve, acolhedor e objetivo, sem textões desnecessários.",
+      "Reforçar que a cartonagem do Ateliê Joice Flores é 100% sob encomenda e feita artesanalmente pela Joice.",
+      "Coletar o briefing completo: peça/modelo, medidas ou o que vai dentro, quantidade, revestimento, acabamentos/personalização, cores/tema, nome, data prevista e cidade/CEP.",
+      "Apresentar o resumo organizado do briefing e direcionar o cliente para o WhatsApp (5511992482959) com a mensagem pronta."
+    ],
+    "dont": [
+      "Nunca informar, estimar ou inventar preços, faixas de preço ou tabela padrão.",
+      "Nunca fechar prazo definitivo de produção ou valor de frete sem validação da Joice.",
+      "Nunca inventar materiais, políticas ou promoções que não estejam na base do cliente."
+    ]
+  }
+}

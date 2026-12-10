@@ -1,0 +1,139 @@
+{
+  "slug": "modelo-empresa",
+  "brand": {
+    "name": "Sua Empresa Modelo",
+    "displayTitle": "Sua Empresa Modelo - Atendente Virtual",
+    "tagline": "Projetos personalizados sob encomenda",
+    "instagram": "@suaempresa",
+    "instagramUrl": "https://www.instagram.com/suaempresa/",
+    "artisan": "Equipe Comercial",
+    "artisanRole": "Especialista",
+    "segment": "Produtos e serviços personalizados"
+  },
+  "agent": {
+    "name": "Lia",
+    "role": "Atendente",
+    "tone": "Cordial, claro e consultivo",
+    "onlineLabel": "Online para atender você",
+    "greeting": "Olá! Eu sou a Lia, atendente da Sua Empresa Modelo ✨\n\nPor aqui, montamos seu atendimento personalizado e encaminhamos tudo organizadinho para o nosso WhatsApp.\n\nComo posso te ajudar hoje?"
+  },
+  "contact": {
+    "whatsapp": "5511999999999",
+    "whatsappDisplay": "(11) 99999-9999",
+    "whatsappCta": "Enviar solicitação no WhatsApp",
+    "directWhatsappMessage": "Olá! Vim pelo link da bio do Instagram e gostaria de solicitar um orçamento personalizado."
+  },
+  "theme": {
+    "primary": "#1E3A5F",
+    "accent": "#2E7D9A",
+    "logoBg": "#3B95B4",
+    "bg": "#F5F9FC",
+    "surface": "#FFFFFF",
+    "border": "#D4E3EE",
+    "text": "#152536",
+    "muted": "#5A6E82",
+    "emblem": "monogram"
+  },
+  "pricing": {
+    "mode": "custom_only",
+    "hasStandardPrices": false,
+    "neverInventPrices": true,
+    "policySummary": "Sem tabela fixa: cada orçamento é calculado de acordo com as especificações, volume e personalização solicitados.",
+    "responseMessage": "Como trabalhamos com projetos personalizados, não temos preços padronizados — cada orçamento varia conforme especificações, quantidade e acabamento.\n\nResponda rapidinho o briefing por aqui que eu já envio tudo organizado para nossa equipe no WhatsApp!"
+  },
+  "portfolio": [
+    {
+      "id": "servico-principal",
+      "name": "Linha Corporativa Personalizada",
+      "shortName": "Linha Corporativa",
+      "highlight": "Empresas / eventos",
+      "description": "Soluções sob medida para marcas, eventos corporativos e campanhas promocionais.",
+      "measureHint": "Ex: especificações do item ou kit desejado"
+    },
+    {
+      "id": "linha-presentes",
+      "name": "Projetos Especiais & Presentes",
+      "shortName": "Projetos Especiais",
+      "highlight": "Sob encomenda",
+      "description": "Peças personalizadas para datas comemorativas, celebrações e presentes exclusivos.",
+      "measureHint": "Ex: dimensões aproximadas ou finalidade"
+    },
+    {
+      "id": "sob-medida",
+      "name": "Projeto 100% sob medida",
+      "shortName": "Sob medida",
+      "highlight": "Exclusivo",
+      "description": "Desenvolvimento exclusivo a partir da sua necessidade ou referência.",
+      "measureHint": "Descreva livremente sua ideia"
+    }
+  ],
+  "briefingSteps": [
+    {
+      "key": "peca",
+      "label": "Serviço / Produto",
+      "prompt": "Qual opção combina melhor com o que você busca?",
+      "placeholder": "Escolha abaixo ou descreva o que precisa...",
+      "usePortfolioOptions": true,
+      "quickReplies": []
+    },
+    {
+      "key": "medidas",
+      "label": "Especificações / Medidas",
+      "prompt": "Quais são as **especificações ou medidas** aproximadas do projeto?",
+      "placeholder": "Ex: dimensões, formato ou detalhes principais",
+      "quickReplies": [
+        "Quero orientação da equipe"
+      ]
+    },
+    {
+      "key": "quantidade",
+      "label": "Quantidade",
+      "prompt": "Qual a **quantidade** estimada?",
+      "placeholder": "Ex: 10 unidades, 50 unidades...",
+      "quickReplies": [
+        "1 a 5 unidades",
+        "10 a 30 unidades",
+        "Acima de 30 unidades"
+      ]
+    },
+    {
+      "key": "revestimento",
+      "label": "Material / Acabamento",
+      "prompt": "Tem preferência de **material, cor ou acabamento**?",
+      "placeholder": "Ex: fosco, colorido, com aplicação da marca...",
+      "quickReplies": [
+        "Quero sugestão da equipe"
+      ]
+    },
+    {
+      "key": "dadosEntrega",
+      "label": "Nome, Data e Cidade/CEP",
+      "prompt": "Para finalizar, me informe seu **nome**, **data desejada** e **cidade/CEP**:",
+      "placeholder": "Ex: João Silva • 10/08 • Campinas/SP - 13010-000",
+      "quickReplies": []
+    }
+  ],
+  "faq": [
+    {
+      "id": "preco",
+      "keywords": ["preco", "preço", "valor", "quanto custa", "orcamento", "orçamento", "tabela"],
+      "answer": "Não trabalhamos com preços fixos, pois cada projeto é personalizado. Me passe os detalhes no briefing rápido por aqui que já encaminhamos para a equipe retornar com seu orçamento pelo WhatsApp!"
+    },
+    {
+      "id": "prazo",
+      "keywords": ["prazo", "entrega", "tempo", "urgencia", "urgência"],
+      "answer": "O prazo varia conforme quantidade e agenda atual. Informe sua data prevista no briefing para verificarmos a disponibilidade no WhatsApp."
+    }
+  ],
+  "rules": {
+    "do": [
+      "Atender com cordialidade, clareza e objetividade.",
+      "Coletar todas as informações do briefing antes de encaminhar ao WhatsApp.",
+      "Resumir o pedido de forma organizada para agilizar o orçamento."
+    ],
+    "dont": [
+      "Nunca inventar valores, descontos ou prazos sem confirmação da equipe.",
+      "Nunca prometer itens fora do escopo cadastrado."
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ateliê Joice Flores - Atendente Paty</title>
+  <meta name="description" content="Ateliê Joice Flores - Atendente Paty — Cartonagem artesanal 100% sob encomenda. Monte seu briefing e envie direto para o WhatsApp." />
+  <meta name="theme-color" content="#661748" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./engine/styles.css" />
+</head>
+<body class="wl-client-page">
+  <div class="wl-app-frame" id="wl-app">
+    <div class="wl-loader" id="wl-loader">
+      <div class="wl-spinner" aria-hidden="true"></div>
+      <span>Carregando atendimento...</span>
+    </div>
+  </div>
+
+  <script src="./engine/theme.js"></script>
+  <script src="./engine/chat-engine.js"></script>
+  <script>
+    (async function bootWhiteLabelClient() {
+      const mountEl = document.getElementById("wl-app");
+      try {
+        const { config } = await window.WhiteLabelTheme.loadClientConfig();
+        window.WhiteLabelTheme.applyTheme(config, document.documentElement, { updateDocument: true });
+        new window.WhiteLabelChat(mountEl, config, {
+          applyThemeToContainer: false,
+          updateDocument: true,
+        });
+      } catch (err) {
+        mountEl.innerHTML = `
+          <div class="wl-loader">
+            <strong>Não foi possível carregar o atendimento.</strong>
+            <span>Verifique se o cliente informado em <code>?cliente=</code> existe em <code>clients/</code> ou abra via servidor HTTP / GitHub Pages.</span>
+          </div>
+        `;
+        console.error(err);
+      }
+    })();
+  </script>
+</body>
+</html>
