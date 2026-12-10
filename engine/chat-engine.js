@@ -376,17 +376,15 @@
 
       if (chip.action === "show_faq") {
         this._appendUserMessage("Tenho algumas dúvidas");
+        const faqItems = (this.config.faq || []).slice(0, 4).map((f) => ({
+          label: f.question || (f.id === "preco" ? "Como funcionam os preços?" : f.id === "prazo" ? "Qual o prazo?" : f.id === "envio" ? "Como funciona o atendimento / envio?" : "Dúvida frequente"),
+          action: "faq_item",
+          faqId: f.id,
+        }));
+        faqItems.push({ label: "✨ Montar briefing agora", action: "start_briefing", primary: true });
         this._botReply(
           "Claro! Sobre o que você gostaria de saber? Se preferir, pode me perguntar diretamente aqui embaixo:",
-          () => {
-            this._renderChips([
-              { label: "Como funcionam os preços?", action: "faq_item", faqId: "preco" },
-              { label: "Qual o prazo de produção?", action: "faq_item", faqId: "prazo" },
-              { label: "Como funciona o envio?", action: "faq_item", faqId: "envio" },
-              { label: "Tem quantidade mínima?", action: "faq_item", faqId: "minimo" },
-              { label: "✨ Montar briefing agora", action: "start_briefing", primary: true },
-            ]);
-          }
+          () => this._renderChips(faqItems)
         );
         return;
       }
@@ -417,7 +415,7 @@
           contact.directWhatsappMessage || `Olá ${artisan}! Gostaria de conversar sobre um projeto sob encomenda.`
         );
         this._botReply(
-          `Combinado! Se quiser agilizar ainda mais, você pode montar o briefing rapidinho aqui ou ir direto conversar com a ${artisan} pelo WhatsApp:`,
+          `Combinado! Se quiser agilizar ainda mais, você pode montar o briefing rapidinho aqui ou ir direto conversar com ${artisan} pelo WhatsApp:`,
           () => {
             this._renderDirectWhatsappCard(waUrl);
           }
@@ -440,12 +438,18 @@
       }
     }
 
+    _getPrimaryBriefingKey() {
+      const steps = this.config.briefingSteps || [];
+      return (steps[0] && steps[0].key) || "peca";
+    }
+
     _selectProductAndStartBriefing(item) {
       const steps = this.config.briefingSteps || [];
+      const firstKey = this._getPrimaryBriefingKey();
       this._appendUserMessage(item.name);
       this.state.mode = "briefing";
       this.state.selectedProduct = item;
-      this.state.answers.peca = item.highlight ? `${item.name} (${item.highlight})` : item.name;
+      this.state.answers[firstKey] = item.highlight ? `${item.name} (${item.highlight})` : item.name;
       this.state.stepIndex = Math.min(1, steps.length);
       this.state.waitingMeasureDetail = false;
       this._askCurrentStep();
@@ -515,6 +519,13 @@
     _matchPortfolioFromText(text) {
       const norm = normalizeText(text);
       const portfolio = this.config.portfolio || [];
+
+      for (const item of portfolio) {
+        if (Array.isArray(item.keywords) && item.keywords.some((kw) => norm.includes(normalizeText(kw)))) {
+          return item;
+        }
+      }
+
       const keywordMap = [
         { id: "corporativas", words: ["corporativ", "executiv", "alca de couro", "empresa", "brinde", "logo"] },
         { id: "berco-espuma", words: ["espuma", "berco", "garrafa", "vinho", "taca", "kit"] },
@@ -580,7 +591,13 @@
       }
 
       // Direct WhatsApp intent
-      if (norm === "whatsapp" || norm.includes("falar com a joice") || norm.includes("falar com humano")) {
+      const artisanFirstName = normalizeText(((this.config.brand && this.config.brand.artisan) || "").split(/\s+/)[0]);
+      if (
+        norm === "whatsapp" ||
+        norm.includes("falar com humano") ||
+        (artisanFirstName && norm.includes(`falar com ${artisanFirstName}`)) ||
+        (artisanFirstName && norm.includes(`falar com a ${artisanFirstName}`))
+      ) {
         if (Object.keys(this.state.answers).length > 0) {
           this._finishBriefing(true);
         } else {
@@ -629,7 +646,7 @@
 
         if (currentStep) {
           this.state.waitingMeasureDetail = false;
-          if (currentStep.key === "peca") {
+          if (currentStep.usePortfolioOptions || currentStep.key === this._getPrimaryBriefingKey()) {
             const matched = this._matchPortfolioFromText(text);
             if (matched) this.state.selectedProduct = matched;
           }
@@ -645,7 +662,7 @@
         if (this._isPriceQuestion(text)) {
           const priceMsg =
             (this.config.pricing && this.config.pricing.responseMessage) ||
-            "Nossa produção é 100% sob encomenda e o valor é passado pela artesã no WhatsApp após analisar seu briefing.";
+            "Nossa produção é 100% sob encomenda e o orçamento é enviado pelo WhatsApp após análise do briefing.";
           this._botReply(priceMsg);
           return;
         }
@@ -662,16 +679,17 @@
 
       // Idle mode: detect price inquiry, portfolio interest, or FAQ naturally
       const detectedProduct = this._matchPortfolioFromText(text);
+      const firstKey = this._getPrimaryBriefingKey();
 
       if (this._isPriceQuestion(text)) {
         const priceMsg =
           (this.config.pricing && this.config.pricing.responseMessage) ||
-          "Nossa cartonagem é 100% sob encomenda e não temos preços padronizados. Vamos montar seu briefing rapidinho?";
+          "Trabalhamos 100% sob encomenda e não temos preços padronizados. Vamos montar seu briefing rapidinho?";
 
         if (detectedProduct) {
           this.state.mode = "briefing";
           this.state.selectedProduct = detectedProduct;
-          this.state.answers.peca = detectedProduct.highlight
+          this.state.answers[firstKey] = detectedProduct.highlight
             ? `${detectedProduct.name} (${detectedProduct.highlight})`
             : detectedProduct.name;
           this.state.stepIndex = 1;
@@ -690,7 +708,7 @@
       if (detectedProduct) {
         this.state.mode = "briefing";
         this.state.selectedProduct = detectedProduct;
-        this.state.answers.peca = `${detectedProduct.name} — "${text}"`;
+        this.state.answers[firstKey] = `${detectedProduct.name} — "${text}"`;
         this.state.stepIndex = 1;
         this._botReply(
           `Adorei a ideia de **${detectedProduct.name}**! Vou te fazer só algumas perguntinhas rápidas para montar seu briefing completo e enviar para ${(this.config.brand && this.config.brand.artisan) || "nossa equipe"} no WhatsApp.`,

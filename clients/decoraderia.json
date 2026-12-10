@@ -1,0 +1,202 @@
+{
+  "slug": "decoraderia",
+  "brand": {
+    "name": "Decoraderia by Carina Flores",
+    "displayTitle": "Decoraderia by Carina Flores - Atendente Mia",
+    "tagline": "Decoração sob encomenda",
+    "instagram": "",
+    "instagramUrl": "",
+    "artisan": "Carina Flores",
+    "artisanRole": "Decoradora",
+    "segment": "Decoração sob encomenda"
+  },
+  "agent": {
+    "name": "Mia",
+    "role": "Atendente",
+    "tone": "Corporativo, simpático e leve",
+    "onlineLabel": "Online para montar seu briefing",
+    "greeting": "Olá! Eu sou a Mia, atendente da Decoraderia by Carina Flores ✨\n\nTrabalhamos com projetos de decoração sob encomenda, desenvolvidos de acordo com a necessidade de cada cliente e ambiente.\n\nComo posso ajudar você hoje?"
+  },
+  "contact": {
+    "whatsapp": "5511980935071",
+    "whatsappDisplay": "(11) 98093-5071",
+    "whatsappCta": "Enviar briefing no WhatsApp",
+    "directWhatsappMessage": "Olá Carina! Vim pelo atendimento da Mia (Decoraderia by Carina Flores) e gostaria de conversar sobre um projeto de decoração sob encomenda."
+  },
+  "theme": {
+    "primary": "#2C354C",
+    "accent": "#7E657B",
+    "logoBg": "#4F5E72",
+    "bg": "#F6F5F8",
+    "surface": "#FFFFFF",
+    "border": "#DEDAE4",
+    "text": "#1F2433",
+    "muted": "#605B6B",
+    "emblem": "cf-monogram"
+  },
+  "pricing": {
+    "mode": "custom_only",
+    "hasStandardPrices": false,
+    "neverInventPrices": true,
+    "policySummary": "Sem preços padronizados: toda decoração é desenvolvida sob encomenda e orçada de acordo com serviço, quantidade, medidas, prazo e localização.",
+    "responseMessage": "Como nossos projetos de decoração são 100% sob encomenda, não trabalhamos com preços padronizados — cada orçamento varia conforme o serviço, quantidade, medidas, prazo e local.\n\nSe você responder rapidinho o briefing por aqui, eu já organizo tudo e encaminho para a Carina Flores no WhatsApp preparar sua proposta personalizada! ✨"
+  },
+  "portfolio": [
+    {
+      "id": "decoracao-corporativa",
+      "name": "Decoração Corporativa & Escritórios",
+      "shortName": "Decor Corporativa",
+      "highlight": "Empresas / recepções",
+      "description": "Ambientação e peças decorativas sob encomenda para empresas, recepções, salas de reunião e espaços corporativos alinhados à identidade da marca.",
+      "measureHint": "Ex: área aproximada do ambiente, balcão ou painel (L×A)",
+      "keywords": ["corporativ", "escritorio", "empresa", "recepcao", "sala"]
+    },
+    {
+      "id": "eventos-corporativos",
+      "name": "Decoração para Eventos & Ações",
+      "shortName": "Eventos & Ações",
+      "highlight": "Sob medida",
+      "description": "Cenografia leve, arranjos e composição decorativa personalizada para lançamentos, confraternizações, palestras e celebrações especiais.",
+      "measureHint": "Ex: quantidade de mesas, tamanho do espaço ou backdrop",
+      "keywords": ["evento", "festa", "lancamento", "confraternizacao", "cenografia"]
+    },
+    {
+      "id": "vitrines-comerciais",
+      "name": "Ambientação Comercial & Vitrines",
+      "shortName": "Comercial / Vitrines",
+      "highlight": "Lojas / clínicas",
+      "description": "Projetos decorativos personalizados para vitrines, lojas, clínicas e espaços comerciais, incluindo campanhas sazonais.",
+      "measureHint": "Ex: largura e altura da vitrine ou metragem da loja",
+      "keywords": ["vitrine", "loja", "comercial", "clinica", "consultorio", "sazonal"]
+    },
+    {
+      "id": "pecas-sob-encomenda",
+      "name": "Peças & Composições sob Encomenda",
+      "shortName": "Peças sob Encomenda",
+      "highlight": "Personalizado",
+      "description": "Criação de peças decorativas, arranjos e composições exclusivas sob medida na paleta e estilo do seu espaço.",
+      "measureHint": "Ex: dimensões aproximadas da peça, nicho ou aparador",
+      "keywords": ["peca", "arranjo", "composicao", "objeto", "mesa", "aparador"]
+    },
+    {
+      "id": "decoracao-residencial",
+      "name": "Decoração Residencial Personalizada",
+      "shortName": "Decor Residencial",
+      "highlight": "Ambientes sob medida",
+      "description": "Projetos decorativos sob encomenda para salas, halls, áreas gourmet e ambientes residenciais com acabamento sofisticado.",
+      "measureHint": "Ex: ambiente e medidas aproximadas do espaço ou parede",
+      "keywords": ["residencial", "casa", "apartamento", "hall", "gourmet"]
+    },
+    {
+      "id": "projeto-sob-medida",
+      "name": "Projeto 100% sob Medida",
+      "shortName": "Projeto sob Medida",
+      "highlight": "Criação exclusiva",
+      "description": "Tem uma demanda específica ou ideia diferente? Estruturamos o projeto do zero de acordo com suas medidas, referências e prazo.",
+      "measureHint": "Conte as dimensões aproximadas ou descreva o espaço/item",
+      "keywords": ["sob medida", "personalizado", "exclusivo", "projeto"]
+    }
+  ],
+  "briefingSteps": [
+    {
+      "key": "servico",
+      "label": "Serviço",
+      "prompt": "Qual tipo de **serviço ou projeto de decoração** você está buscando? Pode escolher uma opção abaixo ou me descrever com suas palavras:",
+      "placeholder": "Ex: Decoração corporativa, vitrine comercial, peças sob encomenda...",
+      "usePortfolioOptions": true,
+      "quickReplies": []
+    },
+    {
+      "key": "quantidade",
+      "label": "Quantidade",
+      "prompt": "Perfeito! Qual é a **quantidade** aproximada de peças, itens ou ambientes envolvidos no projeto?",
+      "placeholder": "Ex: 1 ambiente, 5 arranjos, 12 peças decorativas...",
+      "quickReplies": [
+        "1 peça / 1 ambiente",
+        "2 a 5 peças / ambientes",
+        "6 a 15 itens",
+        "Acima de 15 itens",
+        "Ainda a definir com a Carina"
+      ]
+    },
+    {
+      "key": "medidas",
+      "label": "Medidas",
+      "prompt": "Você já tem as **medidas aproximadas** do espaço, superfície ou das peças desejadas?",
+      "placeholder": "Ex: 2,5m × 1,2m, ou mesa de 1,80m...",
+      "quickReplies": [
+        "Ainda não medi, preciso de orientação",
+        "Vou enviar medidas aproximadas no WhatsApp"
+      ]
+    },
+    {
+      "key": "prazo",
+      "label": "Prazo",
+      "prompt": "Qual é o **prazo ou data prevista** em que você precisa da entrega ou montagem?",
+      "placeholder": "Ex: 25/05, próxima quinzena, sem data fixa...",
+      "quickReplies": [
+        "Nos próximos 15 dias",
+        "Para daqui a 30 dias",
+        "Acima de 30 dias",
+        "Ainda sem data fechada"
+      ]
+    },
+    {
+      "key": "referencia",
+      "label": "Referência (caso tenha)",
+      "prompt": "Você possui alguma **referência** de estilo, paleta de cores ou inspiração? *(Se tiver fotos, pode avisar aqui e enviar direto no WhatsApp em seguida!)*",
+      "placeholder": "Ex: Estilo minimalista, paleta neutra, vou enviar fotos no WhatsApp...",
+      "quickReplies": [
+        "Tenho fotos — vou enviar no WhatsApp",
+        "Seguir identidade visual da empresa",
+        "Não tenho referência, quero sugestão da Carina"
+      ]
+    },
+    {
+      "key": "localCep",
+      "label": "Nome e Local / CEP",
+      "prompt": "Para finalizar seu briefing, me informe seu **nome** (ou empresa) e o **local / CEP** do projeto ou entrega:",
+      "placeholder": "Ex: Fernanda (Empresa X) • São Paulo/SP - 04538-132",
+      "quickReplies": []
+    }
+  ],
+  "faq": [
+    {
+      "id": "preco",
+      "question": "Como funcionam os orçamentos?",
+      "keywords": ["preco", "preço", "valor", "valores", "quanto custa", "tabela", "orcamento", "orçamento", "custa"],
+      "answer": "Como toda decoração é desenvolvida sob encomenda, não trabalhamos com preços padronizados — o orçamento depende do serviço, quantidade, medidas, prazo e local. Se preencher o briefing rapidinho aqui, a Carina Flores já analisa e envia sua proposta pelo WhatsApp!"
+    },
+    {
+      "id": "prazo",
+      "question": "Qual o prazo de atendimento?",
+      "keywords": ["prazo", "tempo", "demora", "urgencia", "urgência", "entrega", "quando fica pronto"],
+      "answer": "O prazo varia conforme a complexidade do projeto, a quantidade e a agenda atual da Decoraderia. Informando a data prevista no briefing, a Carina já confirma a disponibilidade direitinho pelo WhatsApp."
+    },
+    {
+      "id": "envio",
+      "question": "Qual região vocês atendem?",
+      "keywords": ["regiao", "região", "local", "cep", "entrega", "montagem", "envio", "frete", "onde"],
+      "answer": "A logística de entrega ou montagem é avaliada conforme o tipo de projeto e o endereço. Por isso pedimos o local/CEP no briefing — assim a Carina já inclui essa informação no seu orçamento."
+    },
+    {
+      "id": "como_funciona",
+      "question": "Como funciona o pedido?",
+      "keywords": ["como funciona", "encomendar", "contratar", "pedir", "passo a passo", "referencia", "referência"],
+      "answer": "É bem simples e ágil:\n1. Você responde o briefing aqui comigo (serviço, quantidade, medidas, prazo, referência e local/CEP).\n2. Eu organizo tudo em um resumo limpo.\n3. Você toca no botão para enviar no WhatsApp e a Carina Flores retorna com a proposta personalizada! ✨"
+    }
+  ],
+  "rules": {
+    "do": [
+      "Manter tom corporativo, simpático e leve em todas as respostas.",
+      "Deixar claro que a Decoraderia by Carina Flores atua com decoração sob encomenda.",
+      "Coletar o briefing completo: serviço, quantidade, medidas, prazo, referência (caso tenha) e nome + local/CEP.",
+      "Encaminhar o resumo organizado do briefing para o WhatsApp da Carina Flores (5511980935071)."
+    ],
+    "dont": [
+      "Nunca informar, estimar ou inventar preços, faixas de valor ou tabela padrão.",
+      "Nunca confirmar prazo definitivo de entrega/montagem sem validação da Carina Flores.",
+      "Nunca usar linguagem excessivamente informal ou mensagens longas demais."
+    ]
+  }
+}

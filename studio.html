@@ -955,10 +955,12 @@ ${faqMd}
       function generateInstagramKit(cfg, publicUrl) {
         const b = cfg.brand || {};
         const a = cfg.agent || {};
+        const c = cfg.contact || {};
         const p = cfg.pricing || {};
         const agentName = a.name || "nossa atendente";
         const artisan = b.artisan || "nossa equipe";
         const tagline = b.tagline || "Projetos 100% sob encomenda";
+        const igSuffix = b.instagram ? ` (${b.instagram})` : "";
         const highlights = (cfg.portfolio || [])
           .slice(0, 4)
           .map((item) => item.shortName || item.name)
@@ -968,9 +970,10 @@ ${faqMd}
             ? "Como trabalhamos 100% sob encomenda, não temos preços padronizados — cada projeto é orçado conforme medidas, quantidade, revestimento e acabamentos."
             : "Nosso orçamento varia conforme as especificações e personalizações do seu projeto.";
 
-        return `# KIT INSTAGRAM — ${b.name || "Marca"} (${b.instagram || ""})
+        return `# KIT INSTAGRAM — ${b.name || "Marca"}${igSuffix}
 
 - Link da Bio: ${publicUrl}
+- WhatsApp de destino: ${c.whatsappDisplay || c.whatsapp || ""}
 - Título sugerido para o link: 💌 Pedir Orçamento Sob Encomenda
 - Texto da figurinha de Link nos Stories: Monte seu orçamento aqui ✨
 
@@ -1017,6 +1020,7 @@ ${publicUrl}
       function renderEmblemOptions() {
         const emblems = [
           { id: "box-heart", label: "Caixinha + Coração" },
+          { id: "cf-monogram", label: "Monograma CF" },
           { id: "gift", label: "Presente" },
           { id: "spark", label: "Estrela" },
           { id: "monogram", label: "Iniciais" },

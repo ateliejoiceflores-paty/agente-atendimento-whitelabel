@@ -40,18 +40,47 @@
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
   }
 
+  let svgGradCounter = 0;
+
   /**
    * Renders the brand SVG emblem.
    * "box-heart" is the signature circular pink emblem (#E3849A) with an open
    * cartonagem box and floating heart in crisp white line-art.
+   * "cf-monogram" renders the architectural CF circular monogram with slate-mauve gradient.
    */
   function renderEmblemSVG(config, size) {
     const theme = (config && config.theme) || {};
     const brand = (config && config.brand) || {};
     const bg = theme.logoBg || "#E3849A";
+    const primary = theme.primary || "#2C354C";
+    const accent = theme.accent || "#7E657B";
     const type = theme.emblem || "box-heart";
     const dim = size ? ` width="${size}" height="${size}"` : "";
     const ariaLabel = escapeXml(brand.name || "Emblema da marca");
+
+    if (type === "cf-monogram") {
+      svgGradCounter += 1;
+      const gradId = `wlCfGrad${svgGradCounter}`;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"${dim} role="img" aria-label="${ariaLabel}">
+  <defs>
+    <linearGradient id="${gradId}" x1="12%" y1="78%" x2="88%" y2="22%">
+      <stop offset="0%" stop-color="#35586C"/>
+      <stop offset="52%" stop-color="${escapeXml(accent)}"/>
+      <stop offset="100%" stop-color="${escapeXml(primary)}"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30.5" fill="#FFFFFF"/>
+  <circle cx="32" cy="32" r="28.2" fill="none" stroke="url(#${gradId})" stroke-width="2.2"/>
+  <g fill="none" stroke="url(#${gradId})" stroke-width="4.5" stroke-linecap="butt" stroke-linejoin="round">
+    <!-- Letra C arquitetonica -->
+    <path d="M43 20.5H33.2C26.2 20.5 21.5 25.3 21.5 31.4C21.5 37.5 26.2 42.3 33.2 42.3H43"/>
+    <!-- Arco superior do F integrado -->
+    <path d="M29.8 39.2C30.4 34.4 33.8 31.2 38.8 31.2H43"/>
+    <!-- Haste inferior do F -->
+    <path d="M29.4 45.1V53.6"/>
+  </g>
+</svg>`;
+    }
 
     if (type === "box-heart") {
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"${dim} role="img" aria-label="${ariaLabel}">
