@@ -706,12 +706,13 @@
       </div>
     </section>
 
-    <!-- Right Column: Live Preview + System Prompt + Knowledge Base + CLI -->
+    <!-- Right Column: Live Preview + System Prompt + Knowledge Base + Instagram Kit + CLI -->
     <section class="st-panel" aria-label="Preview ao vivo e geradores de IA">
       <div class="st-tabs" data-tab-group="right">
-        <button type="button" class="st-tab is-active" data-tab="preview">Preview ao Vivo</button>
+        <button type="button" class="st-tab is-active" data-tab="preview">Preview</button>
         <button type="button" class="st-tab" data-tab="prompt">System Prompt</button>
-        <button type="button" class="st-tab" data-tab="kb">Base de Conhecimento</button>
+        <button type="button" class="st-tab" data-tab="kb">Base Conhec.</button>
+        <button type="button" class="st-tab" data-tab="ig">Kit Instagram</button>
         <button type="button" class="st-tab" data-tab="deploy">Links &amp; CLI</button>
       </div>
 
@@ -744,6 +745,18 @@
           </div>
         </div>
         <textarea id="st-kb-output" class="st-output-area" readonly aria-label="Base de Conhecimento gerada"></textarea>
+      </div>
+
+      <!-- Tab: Instagram Kit -->
+      <div class="st-tab-body" data-tab-panel="right:ig">
+        <div class="st-toolbar">
+          <span class="st-toolbar-hint">Bio, título do link, Stories e Respostas Salvas do Direct prontos para copiar.</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" id="st-copy-ig" class="st-btn">Copiar Kit</button>
+            <button type="button" id="st-download-ig" class="st-btn st-btn--primary">Baixar .md</button>
+          </div>
+        </div>
+        <textarea id="st-ig-output" class="st-output-area" readonly aria-label="Kit Instagram gerado"></textarea>
       </div>
 
       <!-- Tab: Links & CLI -->
@@ -795,10 +808,13 @@
         copyJson: document.getElementById("st-copy-json"),
         promptOutput: document.getElementById("st-prompt-output"),
         kbOutput: document.getElementById("st-kb-output"),
+        igOutput: document.getElementById("st-ig-output"),
         copyPrompt: document.getElementById("st-copy-prompt"),
         downloadPrompt: document.getElementById("st-download-prompt"),
         copyKb: document.getElementById("st-copy-kb"),
         downloadKb: document.getElementById("st-download-kb"),
+        copyIg: document.getElementById("st-copy-ig"),
+        downloadIg: document.getElementById("st-download-ig"),
         linkDynamic: document.getElementById("st-link-dynamic"),
         linkDist: document.getElementById("st-link-dist"),
         copyLinkDyn: document.getElementById("st-copy-link-dyn"),
@@ -936,6 +952,68 @@ ${faqMd}
 `;
       }
 
+      function generateInstagramKit(cfg, publicUrl) {
+        const b = cfg.brand || {};
+        const a = cfg.agent || {};
+        const p = cfg.pricing || {};
+        const agentName = a.name || "nossa atendente";
+        const artisan = b.artisan || "nossa equipe";
+        const tagline = b.tagline || "Projetos 100% sob encomenda";
+        const highlights = (cfg.portfolio || [])
+          .slice(0, 4)
+          .map((item) => item.shortName || item.name)
+          .join(" • ");
+        const priceNote =
+          p.hasStandardPrices === false || p.mode === "custom_only"
+            ? "Como trabalhamos 100% sob encomenda, não temos preços padronizados — cada projeto é orçado conforme medidas, quantidade, revestimento e acabamentos."
+            : "Nosso orçamento varia conforme as especificações e personalizações do seu projeto.";
+
+        return `# KIT INSTAGRAM — ${b.name || "Marca"} (${b.instagram || ""})
+
+- Link da Bio: ${publicUrl}
+- Título sugerido para o link: 💌 Pedir Orçamento Sob Encomenda
+- Texto da figurinha de Link nos Stories: Monte seu orçamento aqui ✨
+
+========================================
+1. OPÇÕES PARA A BIO DO INSTAGRAM
+========================================
+
+[Opção 1 — Direta e elegante]
+${tagline} ✨
+${highlights || "Projetos personalizados sob medida"}
+Monte seu briefing com a ${agentName} e peça seu orçamento 👇
+
+[Opção 2 — Mais acolhedora]
+${b.name || "Projetos"} feitos sob medida por ${artisan} 💕
+${highlights || "Projetos corporativos, eventos e lembranças"}
+Orçamento rápido com a ${agentName} no link 👇
+
+========================================
+2. RESPOSTAS SALVAS PARA O DIRECT (DM)
+========================================
+(Instagram → Menu ≡ → Ferramentas empresariais → Mensagens → Respostas salvas)
+
+[Atalho: orcamento]
+Oi! Tudo bem? ✨
+Por aqui trabalhamos sob encomenda com todo carinho (${artisan}).
+
+Para agilizar seu orçamento, é só montar seu briefing rapidinho com a ${agentName} aqui (leva menos de 2 minutinhos) que já vai tudo organizado para o nosso WhatsApp:
+${publicUrl}
+
+[Atalho: preco]
+Oi! 💕 ${priceNote}
+
+Se você preencher o briefing rapidinho com a ${agentName} aqui, ${artisan} já analisa tudo e te responde com o orçamento personalizado no WhatsApp:
+${publicUrl}
+
+[Atalho: prazo]
+Oi! ✨ O prazo de produção e as opções de envio variam conforme o modelo, a quantidade, a agenda e o seu CEP.
+
+Preencha seu briefing rapidinho com a ${agentName} informando a data prevista e sua cidade/CEP, que ${artisan} já confirma disponibilidade e orçamento pelo WhatsApp:
+${publicUrl}
+`;
+      }
+
       function renderEmblemOptions() {
         const emblems = [
           { id: "box-heart", label: "Caixinha + Coração" },
@@ -1048,7 +1126,9 @@ ${faqMd}
         const baseOrigin =
           window.location.origin && window.location.origin !== "null"
             ? window.location.href.replace(/studio\.html.*$/, "")
-            : "./";
+            : "https://ateliejoiceflores-paty.github.io/agente-atendimento-whitelabel/";
+        const bioUrl = slug === "joice-flores" ? baseOrigin : `${baseOrigin}?cliente=${slug}`;
+        els.igOutput.value = generateInstagramKit(currentConfig, bioUrl);
         els.openClient.href = `./index.html?cliente=${encodeURIComponent(slug)}`;
         els.linkDynamic.textContent = `${baseOrigin}index.html?cliente=${slug}`;
         els.linkDist.textContent = `${baseOrigin}dist/${slug}.html`;
@@ -1172,6 +1252,7 @@ ${faqMd}
       els.copyJson.addEventListener("click", () => copyToClipboard(els.jsonEditor.value, els.copyJson, "Copiar JSON"));
       els.copyPrompt.addEventListener("click", () => copyToClipboard(els.promptOutput.value, els.copyPrompt, "Copiar Prompt"));
       els.copyKb.addEventListener("click", () => copyToClipboard(els.kbOutput.value, els.copyKb, "Copiar Base"));
+      els.copyIg.addEventListener("click", () => copyToClipboard(els.igOutput.value, els.copyIg, "Copiar Kit"));
       els.copyLinkDyn.addEventListener("click", () => copyToClipboard(els.linkDynamic.textContent, els.copyLinkDyn, "Copiar"));
       els.copyLinkDist.addEventListener("click", () => copyToClipboard(els.linkDist.textContent, els.copyLinkDist, "Copiar"));
 
@@ -1183,6 +1264,9 @@ ${faqMd}
       });
       els.downloadKb.addEventListener("click", () => {
         downloadFile(`base-conhecimento-${currentConfig.slug || "cliente"}.md`, els.kbOutput.value, "text/markdown");
+      });
+      els.downloadIg.addEventListener("click", () => {
+        downloadFile(`kit-instagram-${currentConfig.slug || "cliente"}.md`, els.igOutput.value, "text/markdown");
       });
 
       els.importJson.addEventListener("change", (e) => {

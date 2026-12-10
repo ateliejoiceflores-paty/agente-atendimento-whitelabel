@@ -22,6 +22,8 @@ Primeiro cliente configurado (padrão): **Ateliê Joice Flores (`@ateliejoiceflo
 │   └── modelo-empresa.json     # Modelo base para cadastrar novas empresas
 ├── scripts/
 │   └── novo-cliente.mjs        # CLI Node.js (list / new / build) para gerar dist/<slug>.html standalone
+├── docs/
+│   └── instagram-kit-joice-flores.md  # Bio, título do link, Stories e Respostas Salvas do Direct
 └── dist/
     └── joice-flores.html       # Página standalone pronta para hospedagem isolada ou GitHub Pages
 ```
